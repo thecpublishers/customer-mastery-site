@@ -1,7 +1,7 @@
 import { AUDIENCE, AUTHOR, FAQ, LEARN } from '../data/content';
 import { PUBLISHER } from '../data/config';
 
-export const Header = () => <header><span><b>Thec</b> Writers &amp; Publishers</span><a className="btn" href="#order">Order the book</a></header>;
+export const Header = () => <header><span><b>AxonBooks</b></span><a className="btn" href="#order">Order the book</a></header>;
 
 export const Hero = () => <section className="hero wrap">
   <div>
@@ -39,5 +39,5 @@ export const Author = () => <section className="band"><div className="wrap two">
 export const Faq = () => <section className="wrap narrow"><h2>Questions and answers</h2>{FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>;
 
 export const Footer = () => <><section className="wrap narrow final"><h2>Make your customers feel understood</h2><a className="btn" href="#order">Order your copy</a></section>
-  <footer><b>Thec Writers &amp; Publishers</b><p>We bring your words to life.</p>{(PUBLISHER.email || PUBLISHER.phone) && <p>{[PUBLISHER.email, PUBLISHER.phone].filter(Boolean).join(', ')}</p>}</footer>
+  <footer><b>AxonBooks</b><p>CUSTOMER MASTERY UNLEASHED — Distributed by AxonBooks</p>{(PUBLISHER.email || PUBLISHER.phone) && <p>{[PUBLISHER.email, PUBLISHER.phone].filter(Boolean).join(', ')}</p>}</footer>
   <a className="btn sticky" href="#order">Order the book</a></>;

@@ -32,7 +32,7 @@ function BankDetails({ order }: { order: OrderResult }) {
 export default function Checkout() {
   const [id, setId] = useState<ProductId>(() => { const s = load<string>('product', 'bundle'); return s in PRODUCTS ? s as ProductId : 'bundle'; });
   const [c, setC] = useState<Customer>(EMPTY);
-  const [method, setMethod] = useState<Method>('transfer');
+  const [method, setMethod] = useState<Method>('card');
   const [errors, setErrors] = useState<Partial<Customer>>({});
   const [order, setOrder] = useState<OrderResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -45,11 +45,14 @@ export default function Checkout() {
   // Remove customer details stored by the earlier version.
   useEffect(() => { try { sessionStorage.removeItem('customer'); } catch { /* storage blocked */ } }, []);
   useEffect(() => {
-    const ref = new URLSearchParams(location.search).get('reference');
+    const params = new URLSearchParams(location.search);
+    const ref = params.get('tx_ref') || params.get('reference');
+    const transactionId = params.get('transaction_id');
+    const gatewayStatus = params.get('status');
     if (!ref || !API) return;
     setStatus('checking');
     document.getElementById('order')?.scrollIntoView();
-    verifyPayment(ref).then(setStatus, () => setStatus('pending'));
+    verifyPayment(ref, transactionId, gatewayStatus).then(setStatus, () => setStatus('pending'));
   }, []);
 
   async function submit(e: FormEvent) {
@@ -75,7 +78,7 @@ export default function Checkout() {
   }
 
   const reset = () => { setOrder(null); setStatus(null); history.replaceState(null, '', location.pathname); };
-  const statusText = { checking: 'Checking your payment…', paid: 'Payment confirmed. Thank you for your order.', pending: 'Payment not yet confirmed. Please do not pay again. Refresh shortly to check.', failed: 'Payment failed. You can try again.' };
+  const statusText = { checking: 'Checking your payment…', paid: 'Payment confirmed by Flutterwave. Your order details have been sent to the publisher.', pending: 'Payment is not yet confirmed. Please do not pay again. Refresh shortly to check.', failed: 'Payment was not completed or could not be verified. You can return to ordering and try again.' };
 
   return <section id="order" className="wrap"><h2>Choose your copy</h2>
     {!API && <p className="result error" role="note">Online ordering and payment are not live yet. You can compare options and prices, but please do not transfer any money.</p>}
