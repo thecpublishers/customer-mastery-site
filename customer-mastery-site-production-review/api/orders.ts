@@ -1,4 +1,4 @@
-import {cleanCustomer,createReference,json,linesFor,notice,productFor} from './_shared';
+import {cleanCustomer,createReference,json,linesFor,notice,productFor} from './_shared.js';
 const BANK={bank:'FCMB',name:'THEC PRINTS & PUBLISHING LTD',number:'2003222200'};
 export default async function handler(req:any,res:any){
  if(req.method!=='POST')return json(res,405,{error:'Method not allowed.'});
