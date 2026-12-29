@@ -7,6 +7,7 @@ const EMPTY: Customer = { firstName: '', lastName: '', email: '', phone: '', sta
 const LABELS: Record<keyof Customer, string> = { firstName: 'First name', lastName: 'Last name', email: 'Email address', phone: 'WhatsApp or mobile number', state: 'State', city: 'City or town', address: 'Full delivery address' };
 const load = <T,>(k: string, d: T): T => { try { return JSON.parse(sessionStorage.getItem(k)!) ?? d; } catch { return d; } };
 const save = (k: string, v: unknown) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
+const STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara','Federal Capital Territory (FCT)'];
 const NORTH_CENTRAL = ['FCT','ABUJA','FEDERAL CAPITAL TERRITORY','BENUE','KOGI','KWARA','NASARAWA','NIGER','PLATEAU'];
 function deliveryEstimate(state: string) { const normalized = state.trim().toUpperCase().replace(/\s+STATE$/, ''); return NORTH_CENTRAL.includes(normalized) ? '5 days' : '10 days'; }
 
@@ -101,9 +102,14 @@ export default function Checkout() {
         <div>{order ? <><BankDetails order={order} /><button type="button" className="btn ghost" onClick={reset}>Start a new order</button></> :
           <fieldset disabled={busy}><legend>Your details</legend>
             {fields.map(f => <div className="field" key={f}><label htmlFor={f}>{LABELS[f]}</label>
-              <input id={f} value={c[f]} type={f === 'email' ? 'email' : f === 'phone' ? 'tel' : 'text'} required
-                autoComplete={{ firstName: 'given-name', lastName: 'family-name', email: 'email', phone: 'tel', state: 'address-level1', city: 'address-level2', address: 'street-address' }[f]}
-                aria-invalid={!!errors[f]} aria-describedby={errors[f] ? f + '-e' : undefined} onChange={e => { setC({ ...c, [f]: e.target.value }); setMessage(''); }} />
+              {f === 'state' ? <select id="state" value={c.state} required autoComplete="address-level1"
+                aria-invalid={!!errors.state} aria-describedby={errors.state ? 'state-e' : undefined}
+                onChange={e => { setC({ ...c, state: e.target.value }); setMessage(''); }}>
+                <option value="">Select state or FCT</option>
+                {STATES.map(state => <option key={state} value={state}>{state}</option>)}
+              </select> : <input id={f} value={c[f]} type={f === 'email' ? 'email' : f === 'phone' ? 'tel' : 'text'} required
+                autoComplete={{ firstName: 'given-name', lastName: 'family-name', email: 'email', phone: 'tel', city: 'address-level2', address: 'street-address' }[f]}
+                aria-invalid={!!errors[f]} aria-describedby={errors[f] ? f + '-e' : undefined} onChange={e => { setC({ ...c, [f]: e.target.value }); setMessage(''); }} />}
               {errors[f] && <p className="error" id={f + '-e'}>{errors[f]}</p>}</div>)}
           </fieldset>}</div>
         <div><Summary id={id} quantity={quantity} state={c.state} />
