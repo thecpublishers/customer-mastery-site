@@ -9,7 +9,7 @@ export const Hero = () => <section className="hero wrap">
     <p><b>CUSTOMER MASTERY UNLEASHED</b> by Dr. Oluwakemi Abudu</p>
     <p className="lead">Discover the emotional art of business. Learn how to understand your customers, create memorable experiences and build relationships that keep them coming back.</p>
     <a className="btn" href="#order">Get your copy</a>
-    <p>Paperback ₦15,000. E-book ₦10,000. Five paperbacks ₦35,000.</p>
+    <p>Paperback from ₦15,000. Five copies ₦35,000. E-book ₦10,000. 7.5% VAT applies. Free nationwide paperback delivery.</p>
   </div>
   <img className="cover" src="/images/cover.jpg" width="800" height="1131" alt="Cover of CUSTOMER MASTERY UNLEASHED by Dr. Oluwakemi Abudu" />
 </section>;

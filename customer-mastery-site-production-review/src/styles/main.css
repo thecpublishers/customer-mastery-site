@@ -21,8 +21,8 @@ fieldset{border:0;padding:0;margin:0 0 1.5rem;min-width:0}legend{font:600 1.3rem
 .options label.on{border:3px solid var(--red);padding:calc(1.2rem - 2px)}
 .options input{justify-self:start;accent-color:var(--red)}.options b{font:600 2rem Newsreader,serif;color:var(--red)}
 .field label{display:block;font-weight:600}.field{margin-bottom:1rem}
-.field input{width:100%;padding:.7rem;border:1px solid #777;font:inherit}
-input[aria-invalid=true]{border:2px solid var(--red)}
+.field input,.field select{width:100%;padding:.7rem;border:1px solid #777;font:inherit;background:#fff;color:var(--ink);border-radius:0}
+input[aria-invalid=true],select[aria-invalid=true]{border:2px solid var(--red)}
 .radio{display:flex;gap:.6rem;padding:.5rem 0}
 .error{color:var(--red);font-weight:600;margin:.3rem 0}
 .summary,.result{background:#fff;border:1px solid #bbb;padding:1.3rem;margin-bottom:1.5rem;overflow-wrap:anywhere}
