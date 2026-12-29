@@ -3,7 +3,7 @@ export type Method = 'card' | 'transfer';
 export type Customer = Record<'firstName'|'lastName'|'email'|'phone'|'state'|'city'|'address', string>;
 export type OrderResult = { reference: string; total: number; authorizationUrl?: string };
 export type PayStatus = 'paid' | 'pending' | 'failed';
-export const API = (import.meta.env.VITE_ORDER_API ?? '').replace(/\\/$/, '');
+export const API = (import.meta.env.VITE_ORDER_API ?? '').replace(/\/$/, '');
 export async function createOrder(productId: ProductId, quantity: number, method: Method, customer: Customer, total: number): Promise<OrderResult> {
   if (!API) throw new Error('Online ordering is not enabled on this deployment.');
   const res = await fetch(`${API}/orders`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ productId, quantity, method, customer }) });
