@@ -7,7 +7,7 @@ const EMPTY: Customer = { firstName: '', lastName: '', email: '', phone: '', sta
 const LABELS: Record<keyof Customer, string> = { firstName: 'First name', lastName: 'Last name', email: 'Email address', phone: 'WhatsApp or mobile number', state: 'State', city: 'City or town', address: 'Full delivery address' };
 const load = <T,>(k: string, d: T): T => { try { return JSON.parse(sessionStorage.getItem(k)!) ?? d; } catch { return d; } };
 const save = (k: string, v: unknown) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
-const NORTH_CENTRAL = ['FCT','ABUJA','BENUE','KOGI','KWARA','NASARAWA','NIGER','PLATEAU'];
+const NORTH_CENTRAL = ['FCT','ABUJA','FEDERAL CAPITAL TERRITORY','BENUE','KOGI','KWARA','NASARAWA','NIGER','PLATEAU'];
 function deliveryEstimate(state: string) { return NORTH_CENTRAL.includes(state.trim().toUpperCase()) ? '5 days' : '10 days'; }
 
 function Summary({ id, quantity, state }: { id: ProductId; quantity: number; state: string }) {
@@ -62,8 +62,8 @@ export default function Checkout() {
     e.preventDefault();
     const errs: Partial<Customer> = {};
     fields.forEach(f => { if (!c[f].trim()) errs[f] = `Enter your ${LABELS[f].toLowerCase()}.`; });
-    if (c.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(c.email.trim())) errs.email = 'Enter an email like name@example.com.';
-    if (c.phone && !/^\\+?\\d{10,15}$/.test(c.phone.replace(/[\\s()-]/g, ''))) errs.phone = 'Enter 10 to 15 digits, for example 08012345678.';
+    if (c.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email.trim())) errs.email = 'Enter an email like name@example.com.';
+    if (c.phone && !/^\+?\d{10,15}$/.test(c.phone.replace(/[\s()-]/g, ''))) errs.phone = 'Enter 10 to 15 digits, for example 08012345678.';
     setErrors(errs); setMessage('');
     const first = Object.keys(errs)[0];
     if (first) return document.getElementById(first)?.focus();
