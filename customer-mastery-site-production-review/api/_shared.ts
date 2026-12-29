@@ -3,7 +3,7 @@ export type OrderQuote={kind:'paperback'|'ebook';name:string;quantity:number;sub
 export function json(res:any,status:number,data:unknown){res.status(status).setHeader('Content-Type','application/json; charset=utf-8').send(JSON.stringify(data));}
 function env(n:string){const v=process.env[n];if(!v)throw new Error('Server configuration is incomplete: '+n);return v;}
 async function mac(v:string){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(env('FLW_SECRET_KEY')),{name:'HMAC',hash:'SHA-256'},false,['sign']);const s=await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(v));return Array.from(new Uint8Array(s)).map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);}
-export function deliveryEstimate(state:string){const normalized=state.trim().toUpperCase().replace(/\\s+STATE$/,'');return ['FCT','ABUJA','FEDERAL CAPITAL TERRITORY','BENUE','KOGI','KWARA','NASARAWA','NIGER','PLATEAU'].includes(normalized)?'5 days':'10 days';}
+export function deliveryEstimate(state:string){const normalized=state.trim().toUpperCase().replace(/\s+STATE$/,'');return ['FCT','ABUJA','FEDERAL CAPITAL TERRITORY','BENUE','KOGI','KWARA','NASARAWA','NIGER','PLATEAU'].includes(normalized)?'5 days':'10 days';}
 export function quoteOrder(kind:string,quantity:number):OrderQuote|null{
  if(kind==='ebook'){if(quantity!==1)return null;const subtotal=10000,vat=Math.round(subtotal*.075);return{kind:'ebook',name:'E-book',quantity:1,subtotal,vat,delivery:0,total:subtotal+vat,physical:false};}
  if(kind!=='paperback'||!Number.isInteger(quantity)||quantity<1||quantity>100)return null;
