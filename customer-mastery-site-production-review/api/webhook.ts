@@ -1,5 +1,5 @@
 import {json,linesFor,notice,customerNotice,parseReference,verifyFlw,type Customer} from './_shared.js';
-function customer(tx:any):Customer{const m=tx.meta||{},c=tx.customer||{},parts=String(c.name||'').trim().split(/\\s+/);return{firstName:String(m.customer_first_name||parts.shift()||''),lastName:String(m.customer_last_name||parts.join(' ')||''),email:String(m.customer_email||c.email||''),phone:String(m.customer_phone||c.phone_number||''),state:String(m.customer_state||''),city:String(m.customer_city||''),address:String(m.customer_address||'')};}
+function customer(tx:any):Customer{const m=tx.meta||{},c=tx.customer||{},parts=String(c.name||'').trim().split(/\s+/);return{firstName:String(m.customer_first_name||parts.shift()||''),lastName:String(m.customer_last_name||parts.join(' ')||''),email:String(m.customer_email||c.email||''),phone:String(m.customer_phone||c.phone_number||''),state:String(m.customer_state||''),city:String(m.customer_city||''),address:String(m.customer_address||'')};}
 export default async function handler(req:any,res:any){
  if(req.method!=='POST')return json(res,405,{error:'Method not allowed.'});
  if(!process.env.FLW_WEBHOOK_SECRET_HASH||req.headers['verif-hash']!==process.env.FLW_WEBHOOK_SECRET_HASH)return json(res,401,{error:'Invalid webhook signature.'});
