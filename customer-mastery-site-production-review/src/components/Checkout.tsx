@@ -8,7 +8,7 @@ const LABELS: Record<keyof Customer, string> = { firstName: 'First name', lastNa
 const load = <T,>(k: string, d: T): T => { try { return JSON.parse(sessionStorage.getItem(k)!) ?? d; } catch { return d; } };
 const save = (k: string, v: unknown) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
 const NORTH_CENTRAL = ['FCT','ABUJA','FEDERAL CAPITAL TERRITORY','BENUE','KOGI','KWARA','NASARAWA','NIGER','PLATEAU'];
-function deliveryEstimate(state: string) { return NORTH_CENTRAL.includes(state.trim().toUpperCase()) ? '5 days' : '10 days'; }
+function deliveryEstimate(state: string) { const normalized = state.trim().toUpperCase().replace(/\s+STATE$/, ''); return NORTH_CENTRAL.includes(normalized) ? '5 days' : '10 days'; }
 
 function Summary({ id, quantity, state }: { id: ProductId; quantity: number; state: string }) {
   const q = quote(id, quantity);
