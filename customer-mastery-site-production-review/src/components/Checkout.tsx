@@ -9,7 +9,7 @@ const load = <T,>(k: string, d: T): T => { try { return JSON.parse(sessionStorag
 const save = (k: string, v: unknown) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
 const STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara','Federal Capital Territory (FCT)'];
 const NORTH_CENTRAL = ['FCT','ABUJA','FEDERAL CAPITAL TERRITORY','BENUE','KOGI','KWARA','NASARAWA','NIGER','PLATEAU'];
-function deliveryEstimate(state: string) { const normalized = state.trim().toUpperCase().replace(/\s+STATE$/, ''); return NORTH_CENTRAL.includes(normalized) ? '5 days' : '10 days'; }
+function deliveryEstimate(state: string) { const normalized = state.trim().toUpperCase().replace(/\s+STATE$/, '').replace(/\s*\(FCT\)$/, ''); return NORTH_CENTRAL.includes(normalized) ? '5 days' : '10 days'; }
 
 function Summary({ id, quantity, state }: { id: ProductId; quantity: number; state: string }) {
   const q = quote(id, quantity);
